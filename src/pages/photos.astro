@@ -1,3 +1,4 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -6,10 +7,25 @@ interface PhotoEvent {
   title: string;
   date: string;
   images: (string | null)[];
+  location?: string;
+  link?: string;
+  linkLabel?: string;
 }
 
 const events: PhotoEvent[] = [
-      {
+  {
+    year: 2026,
+    title: "Academia Sinica Seminar",
+    date: "November 2, 2026",
+    location: "Institute of Statistical Science, Academia Sinica, Taiwan",
+    link: "https://www.stat.sinica.edu.tw/eng/index.php?act=announcement_speech&code=view&dataid=3797",
+    linkLabel: "Seminar Announcement",
+    images: [
+  "/photos/2026/academia-sinica-1.jpg",
+  "/photos/2026/academia-sinica-2.jpg",
+],
+  },
+  {
     year: 2026,
     title: "Graduation Ceremony",
     date: "August 2026",
@@ -21,15 +37,15 @@ const events: PhotoEvent[] = [
       "/photos/2026/graduation-5.jpg",
     ],
   },
-    {
+  {
     year: 2026,
     title: "Farewell Dinner for Lukas",
     date: "August 2026",
     images: [
-      "/photos/2026/lukas-farewell-1.jpg"
+      "/photos/2026/lukas-farewell-1.jpg",
     ],
   },
-   {
+  {
     year: 2026,
     title: "Futsal Day",
     date: "August 2026",
@@ -46,9 +62,7 @@ const events: PhotoEvent[] = [
       "/photos/2026/teachers-day-2.jpg",
       "/photos/2026/teachers-day-3.jpg",
     ],
-  }
- 
-
+  },
 ];
 
 const years = [...new Set(events.map((event) => event.year))].sort(
@@ -76,7 +90,6 @@ const years = [...new Set(events.map((event) => event.year))].sort(
     {
       years.map((year) => (
         <section class="year-group">
-          <!-- 같은 연도는 한 번만 표시 -->
           <div class="event-year">
             {year}
           </div>
@@ -89,6 +102,23 @@ const years = [...new Set(events.map((event) => event.year))].sort(
                   <div class="event-info">
                     <h2>{event.title}</h2>
                     <p>{event.date}</p>
+
+                    {event.location && (
+                      <p class="event-location">
+                        {event.location}
+                      </p>
+                    )}
+
+                    {event.link && (
+                      <a
+                        class="event-link"
+                        href={event.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {event.linkLabel || "More Information"} ↗
+                      </a>
+                    )}
                   </div>
 
                   <div
@@ -188,7 +218,6 @@ const years = [...new Set(events.map((event) => event.year))].sort(
 <style>
   /* =========================================
      PAGE HEADER
-     Research / People / Publications와 동일
      ========================================= */
 
   .research-header {
@@ -265,6 +294,33 @@ const years = [...new Set(events.map((event) => event.year))].sort(
     color: var(--text-muted);
 
     font-size: 16px;
+  }
+
+  .event-info .event-location {
+    margin-top: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .event-link {
+    display: inline-block;
+
+    margin-top: 12px;
+
+    color: var(--yonsei-blue);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+  }
+
+  .event-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   /* =========================================
@@ -572,6 +628,14 @@ const years = [...new Set(events.map((event) => event.year))].sort(
       font-size: 14px;
     }
 
+    .event-info .event-location {
+      font-size: 14px;
+    }
+
+    .event-link {
+      font-size: 13px;
+    }
+
     .event-gallery {
       grid-template-columns: 1fr;
 
@@ -728,6 +792,7 @@ const years = [...new Set(events.map((event) => event.year))].sort(
   nextButton.addEventListener("click", showNext);
 
   /* 검은 배경 클릭 시 닫기 */
+
   lightbox.addEventListener("click", (event) => {
     if (
       event.target === lightbox ||
@@ -738,6 +803,7 @@ const years = [...new Set(events.map((event) => event.year))].sort(
   });
 
   /* 키보드 */
+
   document.addEventListener("keydown", (event) => {
     if (lightbox.hidden) return;
 
