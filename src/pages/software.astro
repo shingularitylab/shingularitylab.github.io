@@ -1,0 +1,328 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const packages = [
+  {
+    name: "GMS",
+    title: "Generative Multi-Purpose Sampler",
+    description:
+      "Scalable bootstrap, cross-validation, and penalized M-estimation. This R package provides an interface to PyTorch functions for training generative neural networks designed for statistical computing.",
+    paperTitle:
+      "Generative Multi-Purpose Sampler for Weighted M-estimation",
+    journal:
+      "Journal of Computational and Graphical Statistics",
+    year: 2024,
+    github:
+      "https://github.com/shijiew97/GMS",
+    paper:
+      "https://www.tandfonline.com/doi/full/10.1080/10618600.2023.2292668",
+  },
+  {
+    name: "NPrior",
+    title: "Neuronized Priors",
+    description:
+      "A scalable and general formulation of Bayesian sparse priors for high-dimensional regression.",
+    paperTitle:
+      "Neuronized Priors for Bayesian Sparse Linear Regression",
+    journal:
+      "Journal of the American Statistical Association",
+    year: 2022,
+    github:
+      "https://github.com/rabbitinasubmarine/NPrior",
+    paper:
+      "https://www.tandfonline.com/doi/full/10.1080/01621459.2021.1876710",
+  },
+];
+---
+
+<BaseLayout
+  title="Software"
+  description="Statistical software developed by Shingularity Lab, Yonsei University"
+>
+  <!-- PAGE TITLE -->
+
+  <section class="research-header">
+    <h1 class="page-title">Software</h1>
+
+    <p class="intro">
+      Statistical software and computational tools associated
+      with our research.
+    </p>
+  </section>
+
+  <!-- R PACKAGES -->
+
+  <section class="software-section">
+    <h2 class="section-title">R Packages</h2>
+
+    <div class="software-list">
+      {
+        packages.map((pkg) => (
+          <article class="software-item">
+            <div class="software-name">
+              <a
+                href={pkg.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {pkg.name}
+              </a>
+            </div>
+
+            <div class="software-main">
+              <h3>{pkg.title}</h3>
+
+              <p class="software-description">
+                {pkg.description}
+              </p>
+
+              <div class="related-publication">
+                <div class="publication-label">
+                  RELATED PUBLICATION
+                </div>
+
+                <a
+                  class="publication-title"
+                  href={pkg.paper}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {pkg.paperTitle}
+                </a>
+
+                <p class="publication-journal">
+                  {pkg.journal} ({pkg.year})
+                </p>
+              </div>
+
+              <div class="software-links">
+                <a
+                  href={pkg.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+
+                <a
+                  href={pkg.paper}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Paper ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* PAGE HEADER */
+
+  .research-header {
+    padding: 58px 0 88px;
+  }
+
+  .intro {
+    max-width: 800px;
+    margin: 46px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: clamp(16px, 1.3vw, 20px);
+    line-height: 1.6;
+    letter-spacing: -0.02em;
+  }
+
+  /* SOFTWARE SECTION */
+
+  .section-title {
+    margin: 0 0 28px;
+
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+
+  .software-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .software-item {
+    display: grid;
+
+    grid-template-columns:
+      minmax(100px, 190px)
+      minmax(0, 1fr);
+
+    gap: 40px;
+    padding: 42px 0;
+
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* PACKAGE NAME */
+
+  .software-name {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .software-name a {
+    color: var(--yonsei-blue);
+    text-decoration: none;
+  }
+
+  .software-name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  /* PACKAGE INFORMATION */
+
+  .software-main h3 {
+    margin: 0;
+
+    font-size: clamp(23px, 2.35vw, 30px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .software-description {
+    max-width: 850px;
+    margin: 20px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* RELATED PUBLICATION */
+
+  .related-publication {
+    margin-top: 30px;
+  }
+
+  .publication-label {
+    margin-bottom: 12px;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .publication-title {
+    color: var(--text);
+
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-decoration: none;
+  }
+
+  .publication-title:hover {
+    color: var(--yonsei-blue);
+  }
+
+  .publication-journal {
+    margin: 8px 0 0;
+
+    color: var(--text-muted);
+
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* LINKS */
+
+  .software-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .software-links a {
+    color: var(--yonsei-blue);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+  }
+
+  .software-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 900px) {
+    .software-item {
+      grid-template-columns:
+        100px
+        minmax(0, 1fr);
+
+      gap: 24px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 720px) {
+    .research-header {
+      padding: 46px 0 72px;
+    }
+
+    .intro {
+      margin-top: 34px;
+      font-size: 16px;
+    }
+
+    .section-title {
+      font-size: 25px;
+    }
+
+    .software-item {
+      grid-template-columns: 1fr;
+
+      gap: 18px;
+      padding: 32px 0 38px;
+    }
+
+    .software-name {
+      font-size: 27px;
+    }
+
+    .software-main h3 {
+      font-size: 24px;
+    }
+
+    .software-description {
+      margin-top: 16px;
+      font-size: 16px;
+    }
+
+    .publication-title,
+    .publication-journal {
+      font-size: 15px;
+    }
+
+    .software-links a {
+      font-size: 14px;
+    }
+  }
+</style>
